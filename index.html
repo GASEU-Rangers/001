@@ -12,53 +12,93 @@
 
 body {
     margin: 0;
-    padding: 15px;
-    background: transparent;
+    padding: 20px;
+    background: #F9F8F7;
     font-family: "Noto Sans KR", sans-serif;
 }
 
 .chat-container {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
+    gap: 22px;
+    width: 100%;
 }
 
+/* 공통 말풍선 */
 .bubble {
     position: relative;
     display: inline-block;
-    max-width: 100%;
-    padding: 12px 16px;
-    border-radius: 25px;
-    background: #FFFFFF;
-    color: #000000;
+    width: fit-content;
+    max-width: 85%;
+    min-height: 48px;
+    padding: 12px 17px;
+    border: 1px solid #222222;
+    border-radius: 24px;
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.6;
     word-break: keep-all;
 }
 
-/* 말풍선 꼬리 */
-.bubble::before {
+/* 왼쪽 말풍선 */
+.left {
+    align-self: flex-start;
+    background: #E85B4F;
+    color: #000000;
+}
+
+/* 왼쪽 꼬리 */
+.left::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 13px;
-    height: 13px;
-    background: #FFFFFF;
-    clip-path: polygon(0 0, 100% 0, 100% 100%);
-    transform: translateX(-1px);
+    width: 11px;
+    height: 11px;
+    left: -6px;
+    top: 15px;
+    background: #E85B4F;
+    border-left: 1px solid #222222;
+    border-bottom: 1px solid #222222;
+    transform: rotate(45deg);
 }
+
+/* 오른쪽 말풍선 */
+.right {
+    align-self: flex-end;
+    background: #FFFFFF;
+    color: #000000;
+    min-width: 120px;
+}
+
+/* 오른쪽 꼬리 */
+.right::before {
+    content: "";
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    right: -6px;
+    top: 15px;
+    background: #FFFFFF;
+    border-right: 1px solid #222222;
+    border-top: 1px solid #222222;
+    transform: rotate(45deg);
+}
+
 </style>
 </head>
 
 <body>
+
 <div class="chat-container">
 
-    <div class="bubble">
-        진짜 *질뻔했다. 이 **들 진심으로 줘패더라. 
+    <!-- 왼쪽 말풍선 -->
+    <div class="bubble left">
+        진짜 *질뻔했다. 이 **들 진심으로 줘패더라.
+    </div>
+
+    <!-- 오른쪽 말풍선 -->
+    <div class="bubble right">
     </div>
 
 </div>
+
 </body>
 </html>
